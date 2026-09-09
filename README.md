@@ -1,49 +1,51 @@
-# Game of Life на C
+**English** | [Русский](README.ru.md)
 
-Терминальная реализация клеточного автомата **Conway's Game of Life** на языке C. Проект выполнен в рамках командной работы в School 21; в репозитории оставлены исходный код, шаблоны фигур и собственная документация. Официальные тексты заданий и внутренние материалы школы не публикуются.
+# Game of Life in C
 
-## Моя роль
+A terminal implementation of **Conway's Game of Life**, a cellular automaton, in C. Developed as a team project at School 21, this repository contains the source code, pattern templates, and original documentation. Official assignments and internal school materials are not published.
 
-**Team Lead** в командном проекте.
+## My role
 
-## Что демонстрирует проект
+**Team Lead** on the team project.
 
-- программирование на C;
-- работа с двумерным массивом фиксированного размера;
-- реализация правил клеточного автомата;
-- тороидальное поле: соседи считаются с учётом перехода через границы;
-- терминальный интерфейс на `ncurses`;
-- интерактивное управление скоростью симуляции;
-- чтение стартовых конфигураций из файлов;
-- Makefile-сборка проекта.
+## Skills demonstrated
 
-## Возможности
+- programming in C;
+- working with a fixed-size two-dimensional array;
+- implementing cellular automaton rules;
+- a toroidal grid: neighbor counts wrap around the edges;
+- a terminal interface built with `ncurses`;
+- interactive simulation speed control;
+- loading initial configurations from files;
+- building the project with Makefile.
 
-- запуск симуляции по шаблону из файла;
-- отображение поколений в терминале;
-- управление скоростью:
-  - `A` — быстрее;
-  - `Z` — медленнее;
-  - `Space` — остановить симуляцию;
-- автоматическое завершение при пустом или стабильном поле.
+## Features
 
-## Демонстрация
+- start a simulation from a pattern file;
+- display generations in the terminal;
+- speed controls:
+  - `A` — faster;
+  - `Z` — slower;
+  - `Space` — stop the simulation;
+- stop automatically when the grid is empty or stable.
 
-### Стартовая конфигурация
+## Demonstration
 
-Симуляция загружает начальное состояние поля из шаблона. Ниже используется конфигурация `Gun`.
+### Initial configuration
 
-![Game of Life — стартовая конфигурация Gun](docs/assets/game-of-life-initial-state.png)
+The simulation loads the initial grid state from a template. The example below uses the `Gun` configuration.
 
-### Симуляция
+![Game of Life — initial Gun configuration](docs/assets/game-of-life-initial-state.png)
 
-Во время выполнения отображаются номер поколения и текущая скорость. Скоростью симуляции можно управлять клавишами `A` и `Z`, а завершить выполнение — клавишей `Space`.
+### Simulation
 
-![Game of Life — процесс симуляции](docs/assets/game-of-life-process.png)
+During execution, the generation number and current speed are displayed. Use `A` and `Z` to adjust the simulation speed, and `Space` to stop.
 
-![Game of Life — работа симуляции](docs/assets/game-of-life-simulation.png)
+![Game of Life — simulation in progress](docs/assets/game-of-life-process.png)
 
-## Структура проекта
+![Game of Life — running simulation](docs/assets/game-of-life-simulation.png)
+
+## Project structure
 
 ```text
 game-of-life-c/
@@ -59,66 +61,66 @@ game-of-life-c/
     └── Train.txt
 ```
 
-## Требования
+## Requirements
 
-На Windows запускайте проект внутри WSL (например, Ubuntu).
-Команды сборки выполняются из корня репозитория в терминале WSL.
+On Windows, run the project inside WSL (for example, Ubuntu).
+Run build commands from the repository root in a WSL terminal.
 
-- GCC или Clang;
+- GCC or Clang;
 - `make`;
-- библиотека `ncurses`.
+- the `ncurses` library.
 
-Для Ubuntu/Debian:
+On Ubuntu/Debian:
 
 ```bash
 sudo apt update
 sudo apt install build-essential libncurses-dev
 ```
 
-Для macOS:
+On macOS:
 
 ```bash
 xcode-select --install
 ```
 
-## Сборка
+## Build
 
 ```bash
 make
 ```
 
-После сборки исполняемый файл появится в директории `build/`:
+After compilation, the executable is available in `build/`:
 
 ```text
 build/game_of_life
 ```
 
-## Запуск
+## Running the project
 
-Быстрый запуск с шаблоном `Gun`:
+Quick start with the `Gun` template:
 
 ```bash
 make run
 ```
 
-Запуск с любым шаблоном:
+Run with any template:
 
 ```bash
 ./build/game_of_life templates/Pulsar.txt
 ```
 
-Рекомендуется открыть терминал достаточной ширины, потому что поле имеет размер `25 x 80`.
+Use a sufficiently wide terminal, as the grid is `25 x 80`.
 
-## Как работает алгоритм
+## How the algorithm works
 
-На каждом шаге для каждой клетки считается количество живых соседей. Затем применяется классический набор правил:
+At each step, the number of live neighbors is counted for every cell. The classic rules are then applied:
 
-- живая клетка выживает, если у неё 2 или 3 живых соседа;
-- живая клетка погибает при одиночестве или перенаселении;
-- мёртвая клетка становится живой, если у неё ровно 3 живых соседа.
+- a live cell survives if it has 2 or 3 live neighbors;
+- a live cell dies from underpopulation or overpopulation;
+- a dead cell becomes alive if it has exactly 3 live neighbors.
 
-Поле замкнуто по краям: верхняя граница соседствует с нижней, левая — с правой. Это делает симуляцию непрерывной и избавляет от специальных исключений для угловых клеток.
+The grid wraps at its edges: the top borders the bottom, and the left borders the right. This makes the simulation continuous and removes the need for special corner-cell cases.
 
-## Статус проекта
+## Project status
 
-Проект завершён. В публичной версии не публикуются официальные задания School 21, внутренние материалы и инструкции для проверки.
+The project is complete. Official School 21 assignments, internal materials, and assessment instructions are not included in the public version.
